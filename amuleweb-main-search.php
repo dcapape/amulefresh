@@ -587,16 +587,27 @@
 	function selectAll(check)
 		{
 			var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+			var rows = document.querySelectorAll('tbody tr.search-row');
 			if (check.checked)
 			{
 				checkboxes.forEach(function(checkbox) {
-					checkbox.checked = true;
-				});			
+					if (checkbox.name != 'selectAllFiles') {
+						checkbox.checked = true;
+					}
+				});
+				rows.forEach(function(row) {
+					row.classList.add('selected');
+				});
 			}
 			else
 			{
 				checkboxes.forEach(function(checkbox) {
-					checkbox.checked = false;
+					if (checkbox.name != 'selectAllFiles') {
+						checkbox.checked = false;
+					}
+				});
+				rows.forEach(function(row) {
+					row.classList.remove('selected');
 				});
 			}
 		}
